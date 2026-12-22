@@ -1,6 +1,6 @@
 name: docs
 
-# Build the Docusaurus site on every PR (so a broken link or bad MDX fails
+# Build the Zensical site on every PR (so a broken link fails
 # review, not main), and deploy to GitHub Pages on push to main.
 #
 # ONE-TIME SETUP: GitHub Pages must be enabled for the repo with its source set
@@ -14,7 +14,7 @@ on:
     paths:
       - 'website/**'
       # The release-notes page is generated from CHANGELOG.md at build time
-      # (website/scripts/sync-changelog.mjs, npm prebuild), so a changelog-only
+      # (website/scripts/sync_changelog.py), so a changelog-only
       # commit — which is what a release commit is — must rebuild the site too.
       # Without this a release publishes to PyPI but never reaches the docs.
       - 'CHANGELOG.md'
@@ -23,7 +23,7 @@ on:
     paths:
       - 'website/**'
       # The release-notes page is generated from CHANGELOG.md at build time
-      # (website/scripts/sync-changelog.mjs, npm prebuild), so a changelog-only
+      # (website/scripts/sync_changelog.py), so a changelog-only
       # commit — which is what a release commit is — must rebuild the site too.
       # Without this a release publishes to PyPI but never reaches the docs.
       - 'CHANGELOG.md'
@@ -47,21 +47,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-python@v6
         with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: website/package-lock.json
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: website/requirements.txt
       - name: Install dependencies
-        run: npm ci
-      # `onBrokenLinks: 'throw'` means a dead cross-reference fails here.
+        run: pip install -r requirements.txt
+      - name: Generate release notes
+        run: python scripts/sync_changelog.py
+      # --strict: a dead page link or anchor fails here.
       - name: Build
-        run: npm run build
+        run: zensical build --strict --clean
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
-          path: website/build
+          path: website/site
 
   deploy:
     name: deploy

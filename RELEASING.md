@@ -90,8 +90,8 @@ So all four badge sites are static, and `prepare` rewrites them:
 |---|---|
 | `README.md` | the GitHub landing page |
 | `py/README.md` | the PyPI long description (frozen per release) |
-| `website/docs/intro.md` | the docs landing page |
-| `website/docs/release-notes.md` | **generated** — reads the version from `py/pyproject.toml`, so nothing to bump |
+| `website/docs/docs/intro.md` | the docs landing page |
+| `website/docs/docs/release-notes.md` | **generated** — reads the version from `py/pyproject.toml`, so nothing to bump |
 
 `check` also asserts the `python-3.10+` badges match `requires-python`, which is
 the mismatch that shipped in 0.2.0 (the build said 3.10 while every doc said
