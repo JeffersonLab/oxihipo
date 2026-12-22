@@ -1,0 +1,109 @@
+[project]
+site_name = "oxihipo"
+site_description = "Fast, pure-Rust reader and writer for HIPO v6 — with an uproot-shaped Python binding"
+site_url = "https://mathieuouillon.github.io/oxihipo/"
+repo_url = "https://github.com/mathieuouillon/oxihipo"
+repo_name = "mathieuouillon/oxihipo"
+edit_uri = "edit/main/website/docs/"
+copyright = "Copyright © 2026 Mathieu Ouillon. MIT licensed."
+# Keeps the old URLs: docs/intro.html is served at /docs/intro.
+use_directory_urls = false
+
+extra_css = [
+  "stylesheets/extra.css",
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css",
+]
+extra_javascript = [
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js",
+  "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js",
+  "javascripts/katex.js",
+]
+
+nav = [
+  { "Home" = "index.md" },
+  { "Introduction" = "docs/intro.md" },
+  { "Getting started" = [
+    "docs/getting-started/rust.md",
+    "docs/getting-started/python.md",
+  ] },
+  { "Tutorial: CLAS12 in Python" = [
+    { "Overview" = "docs/tutorial/index.md" },
+    "docs/tutorial/clas12-and-hipo.md",
+    "docs/tutorial/first-look.md",
+    "docs/tutorial/particles-and-kinematics.md",
+    "docs/tutorial/inclusive-dis.md",
+    "docs/tutorial/detector-and-pid.md",
+    "docs/tutorial/exclusive-channels.md",
+    "docs/tutorial/scaling-up.md",
+  ] },
+  { "Rust guide" = [
+    "docs/rust/reading.md",
+    "docs/rust/writing.md",
+    "docs/rust/design.md",
+  ] },
+  { "Python guide" = [
+    "docs/python/reading.md",
+    "docs/python/writing.md",
+    "docs/python/rdataframe.md",
+    "docs/python/streaming.md",
+    "docs/python/parallel.md",
+    "docs/python/how-it-works.md",
+  ] },
+  { "Performance" = [
+    "docs/performance/compression.md",
+    "docs/performance/shared-filesystems.md",
+    "docs/performance/benchmarks.md",
+    "docs/performance/cross-implementation.md",
+  ] },
+  { "Design notes" = [
+    "docs/design/event-tagging.md",
+    "docs/design/python-binding.md",
+    "docs/design/python-vs-rust-benchmark.md",
+  ] },
+  { "Release notes" = "docs/release-notes.md" },
+]
+
+[project.theme]
+language = "en"
+favicon = "img/favicon.ico"
+features = [
+  "content.action.edit",
+  "content.code.copy",
+  "content.tabs.link",
+  "navigation.footer",
+  "navigation.sections",
+  "navigation.top",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.attr_list]
+[project.markdown_extensions.md_in_html]
+[project.markdown_extensions.tables]
+[project.markdown_extensions.toc]
+permalink = true
+[project.markdown_extensions.toc.slugify]
+object = "pymdownx.slugs.slugify"
+kwds = { case = "lower" }
+[project.markdown_extensions.pymdownx.arithmatex]
+generic = true
+[project.markdown_extensions.pymdownx.highlight]
+[project.markdown_extensions.pymdownx.inlinehilite]
+[project.markdown_extensions.pymdownx.superfences]
+[project.markdown_extensions.pymdownx.tabbed]
+alternate_style = true

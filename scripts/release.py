@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import subprocess
 import sys
 import urllib.error
@@ -52,11 +53,11 @@ VERSION_SITES: list[tuple[str, str, str]] = [
     # and serves it on older versions' pages, where "latest" is simply wrong.)
     ("py/README.md", r"badge/pypi-v(?P<v>[0-9][^-]*)-", "badge/pypi-v{v}-"),
     ("README.md", r"badge/pypi-v(?P<v>[0-9][^-]*)-", "badge/pypi-v{v}-"),
-    ("website/docs/intro.md", r"badge/pypi-v(?P<v>[0-9][^-]*)-", "badge/pypi-v{v}-"),
+    ("website/docs/docs/intro.md", r"badge/pypi-v(?P<v>[0-9][^-]*)-", "badge/pypi-v{v}-"),
     # CITATION.cff carries the released version so a citation names what the
     # user actually ran.
     ("CITATION.cff", r"^version: (?P<v>[0-9][^\s]*)$", "version: {v}"),
-    # website/docs/release-notes.md is generated and reads the version straight
+    # website/docs/docs/release-notes.md is generated and reads the version straight
     # out of py/pyproject.toml, so it needs no entry here.
 ]
 
@@ -180,8 +181,8 @@ def cmd_check(_args: argparse.Namespace) -> int:
     floor = req.group(1)
     ok(f"requires-python >={floor}")
     mismatched = []
-    for rel in ("py/README.md", "README.md", "website/docs/intro.md",
-                "website/scripts/sync-changelog.mjs"):
+    for rel in ("py/README.md", "README.md", "website/docs/docs/intro.md",
+                "website/scripts/sync_changelog.py"):
         for badged in re.findall(r"badge/python-([0-9.]+)%2B", read(rel)):
             if badged != floor:
                 mismatched.append(f"{rel}={badged}")
@@ -392,11 +393,12 @@ def verify_build(skip: bool) -> None:
     run(["cargo", "clippy", "--all-targets", "--", "-D", "warnings"]); ok("clippy")
     run(["cargo", "test", "--all-targets"]); ok("cargo test")
     run(["cargo", "test", "--doc"]); ok("doctests")
-    if (ROOT / "website" / "node_modules").is_dir():
-        run(["npm", "run", "build"], cwd=ROOT / "website")
+    if shutil.which("zensical"):
+        run([sys.executable, "scripts/sync_changelog.py"], cwd=ROOT / "website")
+        run(["zensical", "build", "--strict", "--clean"], cwd=ROOT / "website")
         ok("docs site builds (regenerates release notes from the changelog)")
     else:
-        warn("website/node_modules missing — skipping the docs build")
+        warn("zensical not installed — skipping the docs build")
 
 
 def cmd_prepare(args: argparse.Namespace) -> int:

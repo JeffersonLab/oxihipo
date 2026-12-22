@@ -1,0 +1,18 @@
+/* Rust orange, as on the previous site: darker on white, lighter on dark. */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #b5410b;
+  --md-accent-fg-color: #c7470c;
+  --md-typeset-a-color: #b5410b;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #99370a;
+  --md-accent-fg-color: #ff9f68;
+  --md-typeset-a-color: #ff8a4c;
+}
+
+/* Numeric benchmark columns line up better with tabular figures. */
+.md-typeset table td,
+.md-typeset table th {
+  font-variant-numeric: tabular-nums;
+}

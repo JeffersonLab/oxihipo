@@ -47,7 +47,7 @@ fixtures/large/
 /fuzz/artifacts/
 /fuzz/Cargo.lock
 
-# Generated from CHANGELOG.md by website/scripts/sync-changelog.mjs
-# (npm prebuild). Edit the changelog, not the generated page.
-website/docs/release-notes.md
+# Generated from CHANGELOG.md by website/scripts/sync_changelog.py
+#. Edit the changelog, not the generated page.
+website/docs/docs/release-notes.md
 __pycache__/

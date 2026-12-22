@@ -1613,7 +1613,7 @@ def test_pdg_mass_handles_the_geant3_light_nuclei():
 
 
 def test_pdg_mass_matches_the_constants_the_tutorials_hardcode():
-    # These are the literals in website/docs/tutorial/*.md; the point of the
+    # These are the literals in website/docs/docs/tutorial/*.md; the point of the
     # function is to replace them, so it had better agree with them.
     assert oxihipo.pdg_mass(2212) == pytest.approx(0.938272, abs=1e-6)
     assert oxihipo.pdg_mass(211) == pytest.approx(0.139570, abs=1e-6)
